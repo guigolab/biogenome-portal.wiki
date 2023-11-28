@@ -366,13 +366,19 @@ The currently available jobs are (**server/rest/cronjob/cronjobs_controller.py**
 }`
 
 crontab usage example:
-`
-* * * * * python /trigger_cronjob.py get_biosamples_derived_from
-* * * * * python /trigger_cronjob.py get_biosamples_parents
-* * * * * python /trigger_cronjob.py get_experiments
-* * * * * python /trigger_cronjob.py import_assemblies
-* * * * * python /trigger_cronjob.py update_countries
-* * * * * python /trigger_cronjob.py update_sample_locations
-* * * * * python /trigger_cronjob.py get_samples_collection_date
-* * * * * python /trigger_cronjob.py import_biosamples
-`
+
+`* * * * * python /trigger_cronjob.py get_biosamples_derived_from`
+
+`* * * * * python /trigger_cronjob.py get_biosamples_parents`
+
+`* * * * * python /trigger_cronjob.py get_experiments`
+
+`* * * * * python /trigger_cronjob.py import_assemblies`
+
+`* * * * * python /trigger_cronjob.py update_countries`
+
+`* * * * * python /trigger_cronjob.py update_sample_locations`
+
+`* * * * * python /trigger_cronjob.py get_samples_collection_date`
+
+`* * * * * python /trigger_cronjob.py import_biosamples`
