@@ -382,3 +382,8 @@ crontab usage example:
 `* * * * * python /trigger_cronjob.py get_samples_collection_date`
 
 `* * * * * python /trigger_cronjob.py import_biosamples`
+
+
+### GoaT template
+
+The application contains a GoaT template in the root directory, for more information about the template format read [these instructions](https://docs.google.com/document/d/1v07sLdzDiWF5Pge4hYUd67wQ-dXTWK7EMRTp0i0vlD8/edit#heading=h.r98o47b47e3u)
