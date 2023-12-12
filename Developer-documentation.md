@@ -352,18 +352,20 @@ Usage example:
 
 ### crontab file
 This file is used to trigger jobs into the API at specific timepoints.
-The currently available jobs are (**server/rest/cronjob/cronjobs_controller.py**):
+The currently available jobs **models** are (**server/rest/cronjob/cronjobs_controller.py**):
 
-`JOB_MAP = {
-    'get_biosamples_derived_from': cronjob_service.get_biosamples_derived_from,
-    'get_biosamples_parents':cronjob_service.get_biosample_parents,
-    'get_experiments': cronjob_service.get_experiments,
-    'import_assemblies': cronjob_service.import_assemblies,
-    'update_countries': cronjob_service.update_countries,
-    'import_biosamples': cronjob_service.import_biosamples,
-    'update_sample_locations': cronjob_service.update_sample_locations,
-    'get_samples_collection_date':cronjob_service.get_samples_collection_date
-}`
+* get_biosamples_derived_from
+* get_biosamples_parents
+* get_experiments
+* import_assemblies
+* update_countries
+* import_biosamples
+* update_sample_locations
+* get_samples_collection_date
+* add_blob_link
+* remove_orphan_local_samples
+* create_biosample_coordinates
+* create_local_sample_coordinates
 
 crontab usage example:
 
@@ -387,3 +389,32 @@ crontab usage example:
 ### GoaT template
 
 The application contains a GoaT template in the root directory, for more information about the template format read [these instructions](https://docs.google.com/document/d/1v07sLdzDiWF5Pge4hYUd67wQ-dXTWK7EMRTp0i0vlD8/edit#heading=h.r98o47b47e3u)
+
+
+### API CRUD operations
+
+How to create a cookie session via python requests:
+`
+import requests
+bgp_url = 'https://bgp.instance.com/api'
+
+
+
+def login():
+    session = requests.Session()
+    login_data = {"name": <user-name>,"password":<password> }
+    response = session.post(f"{bgp_url}/login", data=login_data)
+    if response.status_code != 200:
+        print('LOGIN ERROR')
+        return
+    return session.cookies.get_dict()
+
+
+cookies = login()
+crsf = cookies['csrf_access_token']
+headers = {"X-CSRF-TOKEN":crsf}
+
+resp = requests.post(f"{bgp_url}/<model>,headers=headers,cookies=cookies)
+`
+
+Take a look at the /server/rest and search for all the endpoints with @jwt_required() in your favorite IDE
