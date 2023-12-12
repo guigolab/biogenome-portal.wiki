@@ -2,7 +2,9 @@
 
 A web-based platform to manage biodiversity genomics metadata
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.8314306.svg)](https://doi.org/10.5281/zenodo.8314306)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10363191.svg)](https://doi.org/10.5281/zenodo.10363191)
+
 
 ## About The Project
 
