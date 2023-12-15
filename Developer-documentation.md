@@ -29,7 +29,7 @@ The BGP can be configured via some configuration files to adapt to the specific 
 - DB_NAME=db  --> this is the name of the database
 - DB_USER=user --> this is the name of the database admin user*
 - DB_PASS=password --> this is the password of the database admin user*
-- DB_HOST=biogenome-devdb --> this is the name of the database container (host)
+- DB_DEV_HOST or DB_PROD_HOST=biogenome-devdb --> this is the name of the database container (host)
 - DB_PORT=27017
 - MONGO_INITDB_ROOT_USERNAME=root
 - MONGO_INITDB_ROOT_PASSWORD=root
