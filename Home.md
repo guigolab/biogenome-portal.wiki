@@ -1,7 +1,3 @@
-Here's an improved version of your markdown:
-
----
-
 # BioGenome Portal
 
 A web-based platform for managing biodiversity genomics metadata.
@@ -52,6 +48,10 @@ This app is composed of six Docker containers managed via a `docker-compose` fil
 #### Cronjob (Optional)
 
 - A simple container with crontab file to trigger scheduled jobs via the Back End API
+
+#### Celery and Redis
+- A distibuted task queue system and a message broker
+
 
 ## External APIs
 
@@ -120,7 +120,3 @@ Distributed under the MIT License. See `LICENSE.txt` for details.
 ## Contact
 
 Emilio Righi - emilio.righi@crg.eu
-
----
-
-This version enhances clarity, consistency, and formatting to make the markdown more professional and easy to read.
