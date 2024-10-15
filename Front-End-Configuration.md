@@ -222,4 +222,57 @@ Each entity in the JSON file has a list of filter configurations. Each filter co
     ]
 ```
 
+---
+
+Here’s a description for the JSON configuration file that defines the charts to be displayed for each entity, suitable for your GitHub Wiki:
+
+---
+
+## `charts.json` Configuration
+
+This JSON file is used to configure the charts displayed in the dashboard and in each entity's view in the BioGenome Portal. Each entity (e.g., `biosamples`, `experiments`, `assemblies`, `organisms`) can have various charts to visually represent key data fields. The file defines the type of chart, the field to be charted, and how the chart should be displayed in the layout.
+
+### File Structure
+
+Each entity in the JSON file has an array of chart configurations. Each chart configuration contains:
+- **`model`**: The entity (e.g., `biosamples`, `organisms`, `experiments`, `assemblies`) for which the chart is displayed.
+- **`field`**: The specific data field to be visualized.
+- **`class`**: CSS classes that define the layout and size of the chart in the display grid.
+- **`type`**: The type of chart to be rendered. Common types include:
+  - `pie`: Pie chart to represent categorical data.
+  - `bar`: Bar chart to display distributions.
+  - `dateline`: Timeline or date-based chart to display trends over time.
+
+
+```json
+    "dashboard": [
+        {
+            "model": "organisms",
+            "field": "insdc_status",
+            "class": "flex lg6 md6 sm12 xs12",
+            "type": "pie"
+        },
+        {
+            "model": "organisms",
+            "field": "goat_status",
+            "class": "flex lg6 md6 sm12 xs12",
+            "type": "pie"
+        }
+    ],
+    "biosamples": [
+        {
+            "model": "biosamples",
+            "field": "metadata.sex",
+            "class": "flex lg12 md12 sm12 xs12",
+            "type": "bar"
+        },
+        {
+            "model": "biosamples",
+            "field": "metadata.lifestage",
+            "class": "flex lg12 md12 sm12 xs12",
+            "type": "bar"
+        }
+    ]
+```
+
 
