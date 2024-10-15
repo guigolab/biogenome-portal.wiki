@@ -147,7 +147,79 @@ Valid pages values:
 6. **`annotations`**:Show a page displaying all the annotations contained in the app
 7. **`local_samples`**:Show a page displaying all the local_samples contained in the app
  
+---
+## `columns.json` Configuration
 
+The provided JSON file is used to configure which columns are displayed in the data tables for each type of entity (e.g., biosamples, experiments, assemblies) within the BioGenome Portal. This file allows the front-end to define the exact fields shown in the table views, improving the user experience by making the most relevant information easily accessible.
 
+### File Structure
+
+Each key in the JSON file represents a type of entity (e.g., `biosamples`, `local_samples`, `experiments`, `assemblies`, `annotations`, `organisms`), and the value associated with each key is a list of fields to be displayed as columns in the corresponding data table.
+
+#### Nested Fields
+
+The configuration also supports nested fields within a parent object. These can be specified using dot notation, where each level of nesting is separated by a period (e.g., `metadata.collection_date`). This allows for flexible access to deeply nested information within an entity's metadata.
+
+```json
+    "biosamples": [
+        "accession",
+        "scientific_name",
+        "metadata.collection_date",
+        "metadata.sex",
+        "metadata.lifestage",
+        "metadata.tissue"
+    ],
+    "local_samples": [
+        "local_id",
+        "scientific_name",
+        "taxid"
+    ]
+```
+
+---
+
+## `filters.json` Configuration
+
+This JSON file is used to define the filters available for querying data in the BioGenome Portal's data tables. Each entity (e.g., `biosamples`, `experiments`, `assemblies`, `organisms`) has a set of fields that can be filtered, and each field is associated with a specific type of filter (e.g., date, dropdown select, or checkbox).
+
+### File Structure
+
+Each entity in the JSON file has a list of filter configurations. Each filter configuration includes:
+- **`key`**: The field in the dataset that can be filtered. Nested fields are supported using dot notation (e.g., `metadata.collection_date`).
+- **`type`**: The type of filter input that will be rendered. Available types include:
+  - `date`: Allows filtering by date with a date picker.
+  - `select`: Allows filtering by selecting from a dropdown list.
+  - `checkbox`: Allows filtering with a checkbox for boolean fields.
+
+```json
+    "biosamples": [
+        {
+            "key": "metadata.collection_date",
+            "type": "date"
+        },
+        {
+            "key": "metadata.lifestage",
+            "type": "select"
+        },
+        {
+            "key": "metadata.sex",
+            "type": "select"
+        }
+    ],
+    "experiments": [
+        {
+            "key": "metadata.first_public",
+            "type": "date"
+        },
+        {
+            "key": "metadata.library_selection",
+            "type": "select"
+        },
+        {
+            "key": "metadata.library_strategy",
+            "type": "select"
+        }
+    ]
+```
 
 
