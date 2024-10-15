@@ -224,10 +224,6 @@ Each entity in the JSON file has a list of filter configurations. Each filter co
 
 ---
 
-Here’s a description for the JSON configuration file that defines the charts to be displayed for each entity, suitable for your GitHub Wiki:
-
----
-
 ## `charts.json` Configuration
 
 This JSON file is used to configure the charts displayed in the dashboard and in each entity's view in the BioGenome Portal. Each entity (e.g., `biosamples`, `experiments`, `assemblies`, `organisms`) can have various charts to visually represent key data fields. The file defines the type of chart, the field to be charted, and how the chart should be displayed in the layout.
@@ -275,4 +271,7 @@ Each entity in the JSON file has an array of chart configurations. Each chart co
     ]
 ```
 
+## `ui.json` Configuration
+
+This file is used to configure the UI, for more information follow [this link](https://ui.vuestic.dev/compiler/vuestic-config)
 
