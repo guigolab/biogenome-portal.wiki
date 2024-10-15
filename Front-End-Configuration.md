@@ -111,6 +111,30 @@ The `pages.json` file follows a consistent structure, where each key corresponds
 1. **`title`**: Defines the page title. Titles can be provided in different languages.
 2. **`description`**: Provides a brief description of the page content, also localized for languages.
 
+```json
+    "dashboard": {
+        "title": {
+            "gb": "Catalan Initiative for the Earth BioGenome Project",
+            "es-ct": "Iniciativa Catalana per a l’Earth BioGenome Project"
+        },
+        "description": {
+            "gb": "The Catalan Initiative for the Earth BioGenome Project (CBP) aims to produce a detailed catalogue of the genome of eukaryotic species in the Catalan territories",
+            "es-ct": "La Iniciativa Catalana per a l’Earth BioGenome Project (CBP) té per objectiu la producció d’un catàleg detallat del genoma de les espècies eucariotes dels territoris de parla catalana."
+        }
+    },
+    "biosamples": {
+        "title": {
+            "gb": "BioSamples",
+            "es-ct": "BioSamples"
+        },
+        "description": {
+            "gb": "These BioSamples include those associated with the CBP project, as well as those retrieved from assemblies and experiments metadata, all imported via a cronjob.",
+            "es-ct": "Aquestes BioSamples inclouen les associades amb el projecte CBP, així com les recuperades de les metadades d'assemblatges i experiments, totes importades mitjançant un cronjob."
+        }
+    }
+```
+
+
 ### Page Breakdown
 
 Valid pages values: 
