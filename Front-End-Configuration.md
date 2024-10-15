@@ -1,0 +1,129 @@
+Here’s an updated version of the GitHub Wiki page with an introduction and title:
+
+---
+
+# Configuring the BioGenome Portal Front-End
+
+This guide explains how to configure the front-end of the BioGenome Portal using JSON files. These files control various aspects of the interface, including project titles, navigation, language support, and integrations with external tools.
+
+One of the key configuration files is `general.json`, which manages global settings for the application. This page provides a detailed explanation of the `general.json` file, covering its structure and how each key impacts the behavior of the front-end.
+
+## `general.json` File Overview
+
+The `general.json` file plays a critical role in defining key settings for the front-end of the BioGenome Portal. It allows for customization of the project title, navigation bar, language options, and more.
+
+Below is the content of the file followed by detailed explanations of each key:
+
+```json
+{
+  "title": "My Biodiversity Genomic Project",
+  "nav": {
+    "logo": "Logo.png",
+    "url": "https://my-biodiversity-blog.com"
+  },
+  "cms": true,
+  "goat": true,
+  "ebp_related": true,
+  "tracker": "my-tracker.js",
+  "languages": [
+    {
+      "code": "gb",
+      "name": "english"
+    },
+    {
+      "code": "es-ct",
+      "name": "catalan"
+    }
+  ],
+  "wiki": {
+    "gb": "https://en.m.wikipedia.org/wiki",
+    "es-ct": "https://ca.m.wikipedia.org/wiki"
+  },
+  "maps": [
+    "samples-map",
+    "countries"
+  ]
+}
+```
+
+Now, let’s break down each section of the `general.json` file.
+
+### Key Definitions
+
+1. **`title`**  
+   Defines the main title of the project or initiative. This is displayed in the Browser tab.
+
+2. **`nav`**  
+   Configures the navigation settings, including the logo and the URL for the project's homepage.
+   - **`logo`**: The file name of the logo image. It should be stored in the /src/assets.
+     - **Example:** `"Logo.png"`
+   - **`url`**: The URL for the project's homepage.
+
+3. **`cms`**  
+   Enables or disables the CMS (Content Management System) for authenticated users.
+   - **`true`**: CMS is enabled.
+   - **`false`**: CMS is disabled.
+
+4. **`goat`**  
+   Determines whether GoaT (Genome on a Tree) functionality is enabled. This adds a Link to download the GoaT report on the sidebar
+   - **`true`**: GoaT is enabled.
+   - **`false`**: GoaT is disabled.
+
+5. **`ebp_related`**  
+   Indicates whether the project is related to the Earth BioGenome Project (EBP). This add EBP's genome quality stadard filters to the assembly table.
+   - **`true`**: The project is related to EBP.
+   - **`false`**: The project is not related to EBP.
+
+6. **`tracker`**  
+   Specifies the file name of the JavaScript file responsible for tracking user interactions. This file should be located in /public/tracker
+   - **Example:** `"tracking.js"`
+
+7. **`languages`**  
+   Defines the languages supported by the front-end interface. Each language entry includes:
+   - **`code`**: The language code, following standard ISO codes or custom ones, that correspond to the folder name located in /src/i118n/locales
+     - **Example:** `"gb"` for English, `"es-ct"` for Catalan.
+   - **`name`**: The human-readable name of the language.
+     - **Example:** `"english"`, `"catalan"`
+
+8. **`wiki`**  
+   Provides links to relevant Wikipedia pages based on the selected language. Use in the taxonomy Explorer page to link taxons with their wikipedia description
+   - **`gb`**: English Wikipedia URL.
+     - **Example:** `"https://en.m.wikipedia.org/wiki"`
+   - **`es-ct`**: Catalan Wikipedia URL.
+     - **Example:** `"https://ca.m.wikipedia.org/wiki"`
+
+9. **`maps`**  
+   Lists the maps available in the app. These may include sample distribution maps or country-level representations.
+   - **Examples:** `"samples-map"`, `"countries"`
+
+Here’s a description for the `pages.json` file that you can use in your GitHub Wiki:
+
+---
+
+## `pages.json` Configuration
+
+The `pages.json` file is responsible for configuring the titles and descriptions displayed across various pages in the BioGenome Portal. It supports multilingual content, allowing different titles and descriptions to be shown based on the selected language. Each page listed in this file represents a different section of the portal, with specific content that aligns with the goals of the Catalan Initiative for the Earth BioGenome Project (CBP).
+
+### File Structure
+
+The `pages.json` file follows a consistent structure, where each key corresponds to a specific page in the application. Each page configuration contains the following properties:
+
+1. **`title`**: Defines the page title. Titles can be provided in different languages.
+2. **`description`**: Provides a brief description of the page content, also localized for languages.
+
+### Page Breakdown
+
+Valid pages values: 
+
+1. **`dashboard`**: Landing page, it is **mandatory**
+2. **`assemblies`**: Show a page displaying all the assemblies contained in the app
+3. **`biosamples`**:Show a page displaying all the biosamples contained in the app
+4. **`experiments`**:Show a page displaying all the experiments contained in the app
+5. **`organisms`**:Show a page displaying all the organisms contained in the app
+6. **`annotations`**:Show a page displaying all the annotations contained in the app
+7. **`local_samples`**:Show a page displaying all the local_samples contained in the app
+ 
+
+
+
+
