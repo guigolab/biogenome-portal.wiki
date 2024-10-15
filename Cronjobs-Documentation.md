@@ -17,7 +17,7 @@ parent_dict_key/nested_child_key
 For example, to import biosamples, the endpoint would be:
 
 ```
-biosamples/import
+/cronjob/biosamples/import
 ```
 
 ### Current Cronjobs
